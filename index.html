@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Краткая история Конституции России и её значение сегодня">
+  <title>История Конституции и её современность</title>
+
+  <style>
+    :root {
+      --navy: #142b45;
+      --blue: #285f91;
+      --red: #b74646;
+      --cream: #f7f4ee;
+      --white: #fff;
+      --text: #263442;
+      --muted: #657383;
+      --line: #dce2e8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--cream);
+      line-height: 1.6;
+    }
+
+    header {
+      color: var(--white);
+      background:
+        linear-gradient(115deg, rgba(20, 43, 69, .97), rgba(40, 95, 145, .88)),
+        var(--navy);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: .95rem;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 80px 24px 100px;
+    }
+
+    h1 {
+      max-width: 750px;
+      margin: 14px 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      line-height: 1.08;
+    }
+
+    .hero p {
+      max-width: 650px;
+      color: #e2eaf1;
+      font-size: 1.15rem;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 12px 19px;
+      border-radius: 6px;
+      background: var(--white);
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .button:hover {
+      background: #f0c8a5;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 70px;
+    }
+
+    section {
+      padding-top: 68px;
+      scroll-margin-top: 20px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0 0 30px;
+      color: var(--muted);
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 50%;
+      width: 2px;
+      background: var(--line);
+      transform: translateX(-50%);
+    }
+
+    .event {
+      position: relative;
+      padding: 22px 24px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: 0 5px 18px rgba(20, 43, 69, .04);
+    }
+
+    .event:nth-child(odd) {
+      margin-right: 20px;
+    }
+
+    .event:nth-child(even) {
+      margin-left: 20px;
+    }
+
+    .event .year {
+      color: var(--red);
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .event h3 {
+      margin: 5px 0 8px;
+      color: var(--navy);
+    }
+
+    .event p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .principle {
+      padding: 22px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .principle span {
+      display: block;
+      margin-bottom: 8px;
+      color: #f0c8a5;
+      font-size: 1.5rem;
+    }
+
+    .principle h3 {
+      margin: 0 0 8px;
+    }
+
+    .principle p {
+      margin: 0;
+      color: #d6e0e9;
+      font-size: .95rem;
+    }
+
+    footer {
+      padding: 26px 24px;
+      color: #d6e0e9;
+      background: var(--navy);
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav a {
+        margin: 0 14px 0 0;
+      }
+
+      .hero {
+        padding-top: 55px;
+        padding-bottom: 70px;
+      }
+
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+
+      .timeline::before {
+        left: 8px;
+      }
+
+      .event:nth-child(odd),
+      .event:nth-child(even) {
+        margin: 0 0 0 22px;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav aria-label="Основная навигация">
+      <div class="brand">КОНСТИТУЦИЯ РОССИЙСКОЙ ФЕДЕРАЦИИ </div>
+      <div>
+        <a href="#history">История</a>
+        <a href="#today">Сегодня</a>
+        <a href="#principles">Принципы</a>
+      </div>
+    </nav>
+
+    <div class="hero">
+      
+      <h1>История Конституции и её современность</h1>
+      <p>
+        Как менялись представления о государстве и правах граждан —
+        от первых конституционных актов до действующей Конституции России.
+      </p>
+      <a class="button" href="#history">Проследить историю</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="history">
+      <h2>Ключевые этапы</h2>
+      <p class="intro">
+        Конституционная история России складывалась постепенно. Каждый новый
+        документ отражал перемены в устройстве государства и общественной жизни.
+      </p>
+
+      <div class="timeline">
+        <article class="event">
+          <div class="year">1906</div>
+          <h3>Основные государственные законы</h3>
+          <p>
+            В новой редакции Основных законов были закреплены полномочия
+            императора и Государственной думы. Этот акт стал важным этапом
+            развития российского парламентаризма.
+          </p>
+        </article>
+
+        <article class="event">
+          <div class="year">1918</div>
+          <h3>Конституция РСФСР</h3>
+          <p>
+            Первый российский конституционный документ советского периода
+            определил основы нового государственного строя и систему органов власти.
+          </p>
+        </article>
+
+        <article class="event">
+          <div class="year">1924</div>
+          <h3>Конституция СССР</h3>
+          <p>
+            Конституция закрепила образование Союза Советских Социалистических
+            Республик и распределение полномочий между союзным центром и республиками.
+          </p>
+        </article>
+
+        <article class="event">
+          <div class="year">1936</div>
+          <h3>«Сталинская» Конституция</h3>
+          <p>
+            Документ провозгласил широкий перечень прав граждан и изменил
+            устройство высших органов государственной власти СССР.
+          </p>
+        </article>
+
+        <article class="event">
+          <div class="year">1977</div>
+          <h3>Конституция «развитого социализма»</h3>
+          <p>
+            Новый Основной закон СССР закрепил политическую систему и официальную
+            концепцию развития советского общества.
+          </p>
+        </article>
+
+        <article class="event">
+          <div class="year">1993</div>
+          <h3>Конституция Российской Федерации</h3>
+          <p>
+            Действующая Конституция была принята всенародным голосованием
+            12 декабря 1993 года. Она установила основы современного
+            государственного устройства России.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section id="today">
+      <h2>Конституция сегодня</h2>
+      <p class="intro">
+        Конституция Российской Федерации обладает высшей юридической силой:
+        законы и другие правовые акты не должны ей противоречить. Она определяет
+        основы строя страны, устройство органов власти, а также права и свободы человека.
+      </p>
+    </section>
+
+    <section id="principles">
+      <h2>Основные ориентиры</h2>
+      <p class="intro">
+        Конституционные нормы задают общие правила, на которых строятся отношения
+        между человеком, обществом и государством.
+      </p>
+
+      <div class="principles">
+        <article class="principle">
+          <span>01</span>
+          <h3>Права и свободы</h3>
+          <p>
+            Конституция закрепляет права и свободы человека и гражданина
+            и гарантирует их защиту.
+          </p>
+        </article>
+
+        <article class="principle">
+          <span>02</span>
+          <h3>Устройство власти</h3>
+          <p>
+            Основной закон определяет систему органов государственной власти
+            и их полномочия.
+          </p>
+        </article>
+
+        <article class="principle">
+          <span>03</span>
+          <h3>Высшая юридическая сила</h3>
+          <p>
+            Конституция служит основой законодательства: другие правовые акты
+            должны соответствовать её положениям.
+          </p>
+        </article>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>Индивидуальный проект на тему:
+      История Конституции — это история развития государства и общества.</p>
+    <p># 2027</p>
+  </footer>
+
+</body>
+</html>
